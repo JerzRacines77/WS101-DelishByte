@@ -8,6 +8,7 @@
     "libzip-dev",
     "libsodium-dev",
     "libpng-dev",
-    "libicu-dev"
+    "libicu-dev",
+    "libpq-dev"
   ]
 }
