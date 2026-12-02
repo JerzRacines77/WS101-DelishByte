@@ -1,4 +1,5 @@
 {
+  "$schema": "https://schema.railpack.com",
   "buildAptPackages": [
     "bison",
     "re2c",
@@ -6,6 +7,7 @@
     "libcurl4-openssl-dev",
     "libzip-dev",
     "libsodium-dev",
-    "libpng-dev"
+    "libpng-dev",
+    "libicu-dev"
   ]
 }
