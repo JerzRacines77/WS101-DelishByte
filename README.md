@@ -1,15 +1,24 @@
-# Delish Bytes - Foods Ordering & Management System (WS101)
+# DelishBytes - Ordering and Management System (WS101)
 
-An online food ordering and management platform built with **Laravel 11 / PHP 8.3+** and **MySQL**. Featuring customer ordering workflows, admin inventory and order dispatch management, dark/light themes, and security-hardened authentication.
+An online food ordering and management platform built with **Laravel 11 / PHP 8.4+, MySQL, Tailwind CSS v4, and Vite**. It supports customer ordering, admin inventory and order dispatch management, dark/light themes, and security-hardened authentication.
 
 ---
 
 ## 👥 Project Information & Team Members
 
-- **Project Name:** Delish Bytes (Foods Web Application)
+- **Project Name:** DelishBytes
 - **Course / Subject:** WS101
 - **Team Members:**
   - **Jerz**
+
+---
+
+## 🌐 Live Deployment
+
+DelishBytes is live on Railway:
+
+- **Customer URL:** [https://ws101-delishbyte-production.up.railway.app/](https://ws101-delishbyte-production.up.railway.app/)
+- **Admin URL:** [https://ws101-delishbyte-production.up.railway.app/admin/login](https://ws101-delishbyte-production.up.railway.app/admin/login)
 
 ---
 
@@ -17,10 +26,12 @@ An online food ordering and management platform built with **Laravel 11 / PHP 8.
 
 Follow these steps to set up and run the application locally on a machine with a fresh XAMPP installation:
 
+> **Railway Deployment:** For cloud deployment, a `railpack.json` file is included to install necessary system dependencies such as `bison`, `libpng`, and `libicu` for PHP 8.4 compilation.
+
 ### 1. Prerequisites
-- **XAMPP** (with Apache, MySQL, and PHP 8.2 or 8.3+ enabled)
+- **XAMPP** (with Apache, MySQL, and PHP 8.4+ enabled)
 - **Composer** (PHP dependency manager)
-- **Node.js & npm** (for frontend asset compilation)
+- **Node.js and npm** (required for Vite and Tailwind CSS v4 asset compilation)
 - **Git** (optional, for cloning)
 
 ---
@@ -71,7 +82,7 @@ C:\xampp\htdocs\foods
 
 ---
 
-### 6. Install Dependencies & Build Assets
+### 6. Install Dependencies
 Open your terminal (PowerShell, Command Prompt, or Git Bash) inside the project directory:
 
 ```bash
@@ -81,9 +92,19 @@ composer install
 # 2. Generate application encryption key
 php artisan key:generate
 
-# 3. Install and compile frontend assets
+# 3. Install frontend dependencies
 npm install
+
+# Compile Tailwind CSS and Vite assets for a production build
 npm run build
+```
+
+`npm run build` creates the optimized frontend assets for production. The `npm run dev` command is used for local development with hot reloading.
+
+For local frontend development with hot reloading, use:
+
+```bash
+npm run dev
 ```
 
 ---
@@ -99,8 +120,18 @@ php artisan migrate --seed
 
 ---
 
-### 8. Run the Application
-Start the local Laravel development server:
+### 8. Compile and Run the Application
+Compile the frontend assets first, then start the local Laravel development server:
+
+```bash
+npm install
+npm run build
+# Use `npm run dev` instead of `npm run build` for hot-reloaded development
+php artisan serve
+```
+
+Alternatively, start only the PHP server after assets have already been compiled:
+
 ```bash
 php artisan serve
 ```
@@ -115,15 +146,31 @@ Visit the application in your browser:
 
 ### 🛡️ Admin Account (Administrative Dashboard)
 - **Portal URL:** `http://127.0.0.1:8000/admin/login`
-- **Username:** `admin`
+- **Instructor/Admin Username:** `admin`
 - **Password:** `foods1234`
 
-### 👤 Customer Account (Pre-registered Storefront User)
-- **Portal URL:** `http://127.0.0.1:8000/login`
+### 👤 Customer Account
+- **Login URL:** `http://127.0.0.1:8000/login`
 - **Email:** `j1@yahoo.com`
 - **Password:** `123123123`
+- **Email:** `jay1@gmail.com`
+- **Password:** `123123123`
+*(You can also register a new customer account directly through the `/register` page).*
 
-*(You can also register any new customer account directly on the registration page).*
+---
+
+## 🚂 Railway Deployment
+
+DelishBytes is deployed to [Railway](https://railway.com/) using a **MySQL database**. Railway environment variables should include the application key, database connection details, and the admin seeder password.
+
+The repository includes [`railpack.json`](railpack.json), which declares additional PHP build dependencies for Railpack. This configuration includes packages such as `bison`, `re2c`, `libpng-dev`, `libicu-dev`, `libzip-dev`, and `libsodium-dev`, allowing the PHP and image-processing dependencies to compile correctly during deployment.
+
+Before deploying, ensure frontend dependencies are installed and assets are compiled:
+
+```bash
+npm install
+npm run build
+```
 
 ---
 
