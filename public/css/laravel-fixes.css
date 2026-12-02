@@ -1,0 +1,762 @@
+/* The logout link became a real <button> inside a <form> (Laravel needs POST + CSRF). */
+button.delete-btn {
+    border: none;
+    font-family: inherit;
+}
+
+.header .flex .profile form {
+    display: inline;
+}
+
+
+/* ---- Profile pictures ---- */
+.header .flex .icons .header-avatar {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    border: .2rem solid var(--black);
+}
+
+.header .flex .profile .avatar-sm {
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: .2rem solid var(--black);
+}
+
+.user-details .user img.avatar-lg,
+.avatar-edit .avatar-lg {
+    display: block;
+    width: 15rem;
+    height: 15rem;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: .2rem solid var(--black);
+}
+
+.avatar-edit {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.avatar-edit .avatar-remove {
+    display: block;
+    font-size: 1.6rem;
+    color: var(--black);
+    cursor: pointer;
+}
+
+.avatar-edit .avatar-remove input {
+    width: auto;
+    margin-right: .5rem;
+}
+
+
+/* ---- Header: medium size (between the original tall bar and the very slim one) ---- */
+.header {
+    padding: .8rem 1rem;
+}
+
+.header .flex {
+    padding-top: .6rem;
+    padding-bottom: .6rem;
+}
+
+/* The logo image used to be a 150px square that was mostly empty, pulled in with -100px margins.
+   It is now trimmed to just the text and sized normally. */
+.header .logo-img {
+    width: auto;
+    height: 3.6rem;
+    margin: 0;
+}
+
+.header .flex .navbar a {
+    font-size: 1.9rem;
+}
+
+/* only on desktop; on mobile the slide-down menu keeps its own spacing */
+@media (min-width: 992px) {
+    .header .flex .navbar a {
+        margin: 0 .9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header .flex {
+        gap: .8rem;
+    }
+
+    .header .flex .logo-img {
+        height: 3.2rem;
+    }
+
+    .header .flex .icons {
+        gap: .8rem;
+        margin-left: auto;
+    }
+
+    .header .flex .icons>* {
+        font-size: 2.1rem;
+    }
+
+    .header .flex .profile {
+        right: 0;
+        max-width: calc(100vw - 2rem);
+    }
+
+    .products .box-container {
+        grid-template-columns: minmax(0, 33rem);
+    }
+
+    .products .box-container .box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 450px) {
+    .header .flex .icons span {
+        display: none;
+    }
+
+    .header .flex .icons {
+        gap: .6rem;
+    }
+
+    .products .box-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Icons: one flex row, everything centred on the same line (user icon, cart, dark-mode toggle) */
+.header .flex .icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.header .flex .icons>* {
+    margin-left: 0;
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.header .flex .icons>a {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.header .flex .icons span {
+    font-size: 1.9rem;
+}
+
+.header .flex .icons .header-avatar {
+    width: 3.4rem;
+    height: 3.4rem;
+}
+
+/* The dark-mode toggle is now a font icon like the others. The original stylesheet gave
+   #icon a fixed 30px size and pushed it 5px down, which is why it never lined up. */
+.header .flex .icons #icon {
+    width: auto;
+    height: auto;
+    position: static;
+    top: auto;
+}
+
+/* ---- Profile dropdown: Profile + History side by side, Logout underneath ---- */
+.header .flex .profile .flex {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.header .flex .profile .flex .btn {
+    flex: 1 1 40%;
+    margin-top: 0;
+    padding: 1rem;
+    text-align: center;
+}
+
+.header .flex .profile .flex form {
+    flex: 1 1 100%;
+}
+
+.header .flex .profile .flex form .delete-btn {
+    width: 100%;
+    margin-top: 0;
+}
+
+/* ---- Page title bands (Contact Us, About Us, Menu, Orders, ...): smaller ---- */
+.heading {
+    min-height: 11rem;
+    gap: .4rem;
+}
+
+.heading h3 {
+    font-size: 3.2rem;
+}
+
+.heading p a,
+.heading p span {
+    font-size: 1.7rem;
+}
+
+/* ---- About page illustration ---- */
+.about .row {
+    max-width: 105rem;
+    margin-inline: auto;
+}
+
+.about .row .image {
+    flex: 1 1 42rem;
+    min-width: 0;
+    text-align: center;
+}
+
+.about .row .image img {
+    display: block;
+    width: 100%;
+    max-width: 48rem;
+    max-height: 38rem;
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.about .row .content {
+    flex: 1 1 42rem;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .about .row {
+        gap: 2rem;
+    }
+
+    .about .row .image img {
+        max-width: 34rem;
+        max-height: 28rem;
+    }
+}
+
+@media (max-width: 450px) {
+    .about .row .image img {
+        max-width: 28rem;
+        max-height: 24rem;
+    }
+}
+
+/* ---- User dark mode surfaces ---- */
+.dark-theme {
+    color-scheme: dark;
+}
+
+.dark-theme input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark-theme textarea,
+.dark-theme select {
+    background-color: var(--surface-raised);
+    border-color: var(--border-color);
+    color: var(--black);
+}
+
+.dark-theme ::placeholder {
+    color: var(--light-color);
+    opacity: 1;
+}
+
+.dark-theme select option {
+    background-color: var(--surface-raised);
+    color: var(--black);
+}
+
+.dark-theme input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 100px var(--surface-raised) inset;
+    -webkit-text-fill-color: var(--black);
+}
+
+.dark-theme .heading {
+    background-color: var(--surface-raised);
+    border-bottom: var(--border);
+}
+
+.dark-theme .heading h3,
+.dark-theme .heading p,
+.dark-theme .heading p span {
+    color: var(--black);
+}
+
+.dark-theme .pagination-link {
+    background-color: var(--yellow);
+    color: #111315;
+}
+
+.dark-theme .pagination-link:hover {
+    background-color: var(--black);
+    color: var(--surface);
+}
+
+.dark-theme .message {
+    background-color: var(--surface-raised);
+    border-bottom: var(--border);
+}
+
+.dark-theme .message span {
+    color: var(--black);
+}
+
+/* High contrast buttons in dark mode */
+.dark-theme .btn,
+body.dark-theme .btn {
+    background-color: var(--yellow);
+    color: #111315 !important;
+    font-weight: 600;
+}
+
+.dark-theme .btn:hover,
+body.dark-theme .btn:hover {
+    background-color: #f1f3f5;
+    color: #111315 !important;
+}
+
+.dark-theme .delete-btn,
+body.dark-theme .delete-btn {
+    background-color: var(--red);
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.dark-theme .delete-btn:hover,
+body.dark-theme .delete-btn:hover {
+    background-color: #c0392b;
+    color: #ffffff !important;
+}
+
+.dark-theme .option-btn,
+body.dark-theme .option-btn {
+    background-color: #febd59;
+    color: #111315 !important;
+    font-weight: 600;
+}
+
+/* High contrast confirmation dialog in dark mode */
+.dark-theme .site-confirm,
+body.dark-theme .site-confirm {
+    background-color: #1f2328 !important;
+    border: .15rem solid #444c56 !important;
+    color: #f1f3f5 !important;
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, .65);
+}
+
+.dark-theme .site-confirm>p,
+body.dark-theme .site-confirm>p {
+    color: #f1f3f5 !important;
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.dark-theme .site-confirm-icon,
+body.dark-theme .site-confirm-icon {
+    background-color: #febd59 !important;
+    color: #111315 !important;
+}
+
+.dark-theme .site-confirm-cancel,
+body.dark-theme .site-confirm-cancel {
+    background-color: #2d333b !important;
+    color: #f1f3f5 !important;
+    border: .1rem solid #444c56 !important;
+    font-weight: 500;
+}
+
+.dark-theme .site-confirm-cancel:hover,
+body.dark-theme .site-confirm-cancel:hover {
+    background-color: #373e47 !important;
+    color: #ffffff !important;
+}
+
+.dark-theme .site-confirm-ok,
+body.dark-theme .site-confirm-ok {
+    background-color: var(--yellow) !important;
+    color: #111315 !important;
+    border: .1rem solid #dba84b !important;
+    font-weight: 700;
+}
+
+.dark-theme .site-confirm-ok:hover,
+body.dark-theme .site-confirm-ok:hover {
+    background-color: #fed330 !important;
+    color: #000000 !important;
+}
+
+/* High contrast order cards in dark mode */
+.dark-theme .orders .box-container .box,
+body.dark-theme .orders .box-container .box {
+    background-color: #1f2328;
+    border: .15rem solid #34393f;
+    border-radius: .8rem;
+}
+
+.dark-theme .orders .box-container .box p,
+body.dark-theme .orders .box-container .box p {
+    color: #b0b5bc;
+}
+
+.dark-theme .orders .box-container .box p span,
+body.dark-theme .orders .box-container .box p span {
+    color: #f1f3f5;
+    font-weight: 500;
+}
+
+.dark-theme .orders .box-container .box p span[style*="red"],
+body.dark-theme .orders .box-container .box p span[style*="red"] {
+    color: #ff6b6b !important;
+    font-weight: 600;
+}
+
+.dark-theme .orders .box-container .box p span[style*="green"],
+body.dark-theme .orders .box-container .box p span[style*="green"] {
+    color: #51cf66 !important;
+    font-weight: 600;
+}
+
+.dark-theme .orders .box-container .box p span[style*="gray"],
+body.dark-theme .orders .box-container .box p span[style*="gray"] {
+    color: #adb5bd !important;
+    font-weight: 600;
+}
+
+/* Cart & empty states in dark mode */
+.dark-theme .products .box-container .box .sub-total,
+body.dark-theme .products .box-container .box .sub-total {
+    color: #b0b5bc;
+}
+
+.dark-theme .products .box-container .box .sub-total span,
+body.dark-theme .products .box-container .box .sub-total span {
+    color: #f1f3f5;
+    font-weight: 500;
+}
+
+.dark-theme .products .cart-total,
+body.dark-theme .products .cart-total {
+    background-color: #1f2328;
+    border: .15rem solid #34393f;
+}
+
+.dark-theme .products .cart-total p,
+body.dark-theme .products .cart-total p {
+    color: #b0b5bc;
+}
+
+.dark-theme .products .cart-total p span,
+body.dark-theme .products .cart-total p span {
+    color: #f1f3f5;
+    font-weight: 500;
+}
+
+.dark-theme .empty,
+body.dark-theme .empty {
+    background-color: #1f2328;
+    border-color: #34393f;
+    color: #ff6b6b;
+}
+
+/* ---- Order card split layout (prominent product showcase on the right side) ---- */
+.orders .box-container {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.orders .box-container .box.order-card-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3rem;
+    padding: 2.5rem;
+}
+
+.order-details-col {
+    flex: 1 1 55%;
+    min-width: 0;
+}
+
+.order-images-col {
+    flex: 0 0 28rem;
+    width: 28rem;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-self: center;
+}
+
+.order-image-card {
+    background-color: var(--surface, #ffffff);
+    border: .15rem solid var(--border-color, #e1e4e8);
+    border-radius: 1rem;
+    padding: 1.4rem;
+    text-align: center;
+    box-shadow: 0 .4rem 1.4rem rgba(0, 0, 0, .08);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.order-image-card:hover {
+    transform: translateY(-.2rem);
+    box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .15);
+}
+
+.order-image-card img {
+    width: 100%;
+    height: 18rem;
+    object-fit: contain;
+    border-radius: .6rem;
+    display: block;
+    margin: 0 auto .8rem;
+    background-color: transparent;
+}
+
+.order-image-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: .8rem;
+    border-top: 1px solid var(--border-color, #eee);
+    gap: .8rem;
+}
+
+.order-image-info .name {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--black);
+    text-transform: capitalize;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.order-image-info .qty {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--logo-color, #febd59);
+    background: rgba(254, 189, 89, .15);
+    padding: .3rem .8rem;
+    border-radius: .5rem;
+    white-space: nowrap;
+}
+
+/* Dark mode overrides for order image cards */
+.dark-theme .order-image-card,
+body.dark-theme .order-image-card {
+    background-color: #262a30;
+    border-color: #3e444e;
+    box-shadow: 0 .6rem 1.8rem rgba(0, 0, 0, .4);
+}
+
+.dark-theme .order-image-info,
+body.dark-theme .order-image-info {
+    border-top-color: #3e444e;
+}
+
+.dark-theme .order-image-info .name,
+body.dark-theme .order-image-info .name {
+    color: #f1f3f5;
+}
+
+.dark-theme .order-image-info .qty,
+body.dark-theme .order-image-info .qty {
+    color: #fed330;
+    background: rgba(254, 211, 48, .18);
+}
+
+/* Scrollable container if an order has 3+ items */
+.order-images-col:has(> :nth-child(3)) {
+    max-height: 44rem;
+    overflow-y: auto;
+    padding-right: .5rem;
+    scrollbar-width: thin;
+}
+
+@media (max-width: 850px) {
+    .orders .box-container .box.order-card-split {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .order-images-col {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 36rem;
+        margin: 1rem auto 0;
+    }
+}
+
+/* High-contrast category cards for older users and low vision */
+.dark-theme .category .box-container .box {
+    min-height: 16rem;
+    padding: 1.6rem;
+    border: .2rem solid #69717a;
+    border-radius: .6rem;
+    background-color: #202328;
+}
+
+.dark-theme .category .box-container .box img {
+    height: 9rem;
+    filter: none;
+    opacity: 1;
+}
+
+.dark-theme .category .box-container .box h3 {
+    margin-top: 1rem;
+    color: #ffffff;
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dark-theme .category .box-container .box:hover,
+.dark-theme .category .box-container .box:focus-visible {
+    border-color: #fed330;
+    background-color: #292d32;
+}
+
+.dark-theme .category .box-container .box:hover h3,
+.dark-theme .category .box-container .box:focus-visible h3 {
+    color: #fed330;
+}
+
+/* Shared pagination controls */
+.pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem auto 0;
+    font-size: 1.6rem;
+}
+
+.pagination-link {
+    padding: .8rem 1.6rem;
+    border-radius: .5rem;
+    border: var(--border);
+    background: var(--main-color);
+    color: #fff;
+}
+
+.pagination-link:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+.pagination-disabled {
+    opacity: .45;
+    pointer-events: none;
+}
+
+.pagination-status {
+    color: var(--black);
+    text-transform: capitalize;
+}
+
+/* ---- Messages (inbox) ---- */
+.inbox {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.inbox .box-container {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.inbox .box {
+    border: var(--border);
+    padding: 1.5rem 2rem;
+}
+
+.thread-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.6rem;
+    color: var(--light-color);
+    margin-bottom: 1rem;
+}
+
+.new-tag {
+    background: var(--red);
+    color: #fff;
+    font-size: 1.2rem;
+    padding: .2rem .9rem;
+    border-radius: 1rem;
+    text-transform: uppercase;
+}
+
+.thread {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+    max-height: 32rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: .5rem;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.bubble {
+    max-width: 85%;
+    padding: 1rem 1.4rem;
+    border-radius: 1.2rem;
+    color: #222;
+}
+
+.bubble.mine {
+    align-self: flex-end;
+    background: #febd59;
+    border-bottom-right-radius: .3rem;
+}
+
+.bubble.theirs {
+    align-self: flex-start;
+    background: #e4e6eb;
+    border-bottom-left-radius: .3rem;
+}
+
+.bubble-meta {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: .3rem;
+}
+
+.bubble-text {
+    font-size: 1.7rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.reply-form textarea {
+    width: 100%;
+    height: 9rem;
+    resize: vertical;
+    padding: 1rem 1.4rem;
+    font-size: 1.7rem;
+    border: var(--border);
+    color: var(--black);
+}
+
+.reply-form .btn {
+    margin-top: 1rem;
+}
+
+.inbox .more-btn {
+    text-align: center;
+    margin-top: 2rem;
+}
