@@ -184,7 +184,7 @@ npm run build
 - **Cart & Dynamic Checkout:** Real-time quantity adjustments, cart totals, and atomic database checkout transactions.
 - **Two-Column Orders Showcase:** Order history and active orders displayed with a right-hand product showcase card.
 - **Order Cancellation:** Customers can cancel pending orders directly with a confirmation dialog, automatically archiving them to history.
-- **Customer Support Inbox:** Real-time messaging thread between customers and the shop administration.
+- **Unified Customer Support Inbox:** Real-time continuous chat thread between customers and the shop. Contact form submissions from logged-in users seamlessly append to their existing thread instead of creating duplicate tickets.
 
 ### Admin & Operational Controls
 - **Comprehensive Admin Dashboard:** Real-time statistics on revenue, active orders, product inventory, and customer messages.
