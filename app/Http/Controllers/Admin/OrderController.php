@@ -71,7 +71,7 @@ class OrderController extends Controller
         }
 
         return view('admin.orders.history', [
-            'orders'      => $query->with('items')->orderByDesc('placed_on')->orderByDesc('id')->paginate(12)->withQueryString(),
+            'orders'      => $query->with(['items', 'user'])->orderByDesc('placed_on')->orderByDesc('id')->paginate(12)->withQueryString(),
             'from'        => $from,
             'to'          => $to,
             'rangeLabel'  => $rangeLabel,

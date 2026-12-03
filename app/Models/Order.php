@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @property-read User|null $user
+ */
 class Order extends Model
 {
     public $timestamps = false;

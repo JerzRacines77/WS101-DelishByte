@@ -71,6 +71,7 @@
                         <div class="order-history-grid">
                             <p>placed on <span>{{ $order->placed_on?->format('Y-m-d') }}</span></p>
                             <p>cleared on <span>{{ $order->cleared_at->timezone('Asia/Manila')->format('Y-m-d H:i') }}</span></p>
+                            <p>user <span>{{ $order->user?->name ?? 'Deleted User' }}</span></p>
                             <p>user id <span>{{ $order->user_id }}</span></p>
                             <p>name <span>{{ $order->name }}</span></p>
                             <p>email <span>{{ $order->email }}</span></p>
