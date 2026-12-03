@@ -78,13 +78,13 @@
 
             if (form.dataset.hasShippingAddress !== 'true') {
                 event.preventDefault();
-                window.alert('Please update your shipping address before checking out.');
+                showSiteConfirm('Please update your shipping address before checking out.', 'Okay', 'Cancel');
                 return;
             }
 
             if (form.dataset.hasPhoneNumber !== 'true') {
                 event.preventDefault();
-                window.alert('Please update your phone number before checking out.');
+                showSiteConfirm('Please update your phone number before checking out.', 'Okay', 'Cancel');
             }
         });
     </script>
