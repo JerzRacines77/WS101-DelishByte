@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Message;
+use App\Models\MessageReply;
+use App\Support\MessageThreads;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -15,28 +17,102 @@ class MessageController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $query = Message::with('replies');
+        $search = trim($data['q'] ?? '');
 
-        if ($search = trim($data['q'] ?? '')) {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', '%'.$search.'%')
-                    ->orWhere('email', 'like', '%'.$search.'%')
-                    ->orWhere('number', 'like', '%'.$search.'%');
+        $customerThreads = Message::query()
+            ->selectRaw('MIN(id) as thread_id, user_id, MAX(updated_at) as updated_at')
+            ->where('user_id', '>', 0)
+            ->when($search !== '', function ($query) use ($search) {
+                $query->whereIn('user_id', Message::query()
+                    ->select('user_id')
+                    ->where('user_id', '>', 0)
+                    ->where(function ($matchingMessages) use ($search) {
+                        $matchingMessages->where('name', 'like', '%'.$search.'%')
+                            ->orWhere('email', 'like', '%'.$search.'%')
+                            ->orWhere('number', 'like', '%'.$search.'%');
+                    }));
+            })
+            ->groupBy('user_id');
+
+        $guestThreads = Message::query()
+            ->selectRaw('id as thread_id, user_id, updated_at')
+            ->where(function ($query) {
+                $query->whereNull('user_id')->orWhere('user_id', 0);
+            })
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($matchingMessages) use ($search) {
+                    $matchingMessages->where('name', 'like', '%'.$search.'%')
+                        ->orWhere('email', 'like', '%'.$search.'%')
+                        ->orWhere('number', 'like', '%'.$search.'%');
+                });
             });
-        }
 
-        $messages = $query->orderByDesc('updated_at')
-            ->orderByDesc('id')
+        $threadKeys = DB::query()
+            ->fromSub($customerThreads->unionAll($guestThreads), 'message_threads')
+            ->select('thread_id', 'user_id', 'updated_at')
+            ->orderByDesc('updated_at')
+            ->orderByDesc('thread_id')
             ->paginate(10)
             ->withQueryString();
+        $pageKeys = $threadKeys->getCollection();
+        $userIds = $pageKeys
+            ->filter(fn (object $thread): bool => (int) $thread->user_id > 0)
+            ->pluck('user_id')
+            ->values();
+        $guestMessageIds = $pageKeys
+            ->reject(fn (object $thread): bool => (int) $thread->user_id > 0)
+            ->pluck('thread_id')
+            ->values();
 
-        // Show a "new" tag on conversations with something unread, then mark everything as read
-        // (toBase() so this doesn't change updated_at).
-        $newIds = $messages->getCollection()->where('unread_by_admin', true)->pluck('id')->all();
+        $threadMessages = $userIds->isEmpty() && $guestMessageIds->isEmpty()
+            ? collect()
+            : Message::with('replies')
+                ->where(function ($query) use ($userIds, $guestMessageIds) {
+                    if ($userIds->isNotEmpty()) {
+                        $query->whereIn('user_id', $userIds);
+                    }
 
-        Message::where('unread_by_admin', true)->toBase()->update(['unread_by_admin' => false]);
+                    if ($guestMessageIds->isNotEmpty()) {
+                        if ($userIds->isEmpty()) {
+                            $query->whereIn('id', $guestMessageIds);
+                        } else {
+                            $query->orWhereIn('id', $guestMessageIds);
+                        }
+                    }
+                })
+                ->get();
 
-        return view('admin.messages.index', compact('messages', 'newIds') + ['q' => $search ?? '']);
+        $threadsByKey = MessageThreads::group($threadMessages)->keyBy(
+            static fn (array $thread): string => $thread['root']->user_id
+                ? 'user:'.$thread['root']->user_id
+                : 'guest:'.$thread['root']->id,
+        );
+        $pageThreads = $pageKeys
+            ->map(static function (object $threadKey) use ($threadsByKey): ?array {
+                $key = (int) $threadKey->user_id > 0
+                    ? 'user:'.$threadKey->user_id
+                    : 'guest:'.$threadKey->thread_id;
+
+                return $threadsByKey->get($key);
+            })
+            ->filter()
+            ->values();
+        $messages = $threadKeys->setCollection($pageThreads);
+
+        $newIds = $pageThreads
+            ->where('has_unread_admin', true)
+            ->map(fn (array $thread): int => $thread['root']->id)
+            ->all();
+        $pageMessageIds = $pageThreads
+            ->flatMap(fn (array $thread) => $thread['messages']->pluck('id'))
+            ->all();
+
+        Message::whereIn('id', $pageMessageIds)
+            ->where('unread_by_admin', true)
+            ->toBase()
+            ->update(['unread_by_admin' => false]);
+
+        return view('admin.messages.index', compact('messages', 'newIds') + ['q' => $search]);
     }
 
     public function reply(Request $request, Message $message)
@@ -95,9 +171,19 @@ class MessageController extends Controller
 
     public function destroy(Message $message)
     {
-        DB::transaction(function () use ($message) {
-            $message->replies()->delete();
-            $message->delete();
+        DB::transaction(function () use ($message): void {
+            $threadQuery = Message::query();
+
+            if ($message->user_id) {
+                $threadQuery->where('user_id', $message->user_id);
+            } else {
+                $threadQuery->whereKey($message->id);
+            }
+
+            $messageIds = $threadQuery->pluck('id');
+
+            MessageReply::whereIn('message_id', $messageIds)->delete();
+            Message::whereIn('id', $messageIds)->delete();
         });
 
         return back()->with('messages', ['conversation deleted!']);

@@ -21,7 +21,8 @@
         </div>
 
         <div class="box-container message-list">
-            @forelse ($messages as $message)
+            @forelse ($messages as $thread)
+                @php($message = $thread['root'])
                 <details class="box message-card" data-search="{{ strtolower($message->name . ' ' . $message->email . ' ' . $message->number) }}" @if (in_array($message->id, $newIds, true)) open @endif>
                     <summary class="message-summary">
                         <span class="message-user-info">
@@ -44,18 +45,13 @@
                         </div>
 
                         <div class="thread">
-                            <div class="bubble theirs">
-                                <div class="bubble-meta">{{ $message->name }}{{ $message->created_at ? ' · ' . $message->created_at->timezone('Asia/Manila')->format('M j, g:i A') : '' }}</div>
-                                <div class="bubble-text">{{ $message->message }}</div>
-                            </div>
-
-                            @foreach ($message->replies as $reply)
-                                <div class="bubble {{ $reply->sender === 'admin' ? 'mine' : 'theirs' }}">
+                            @foreach ($thread['entries'] as $entry)
+                                <div class="bubble {{ $entry['sender'] === 'admin' ? 'mine' : 'theirs' }}">
                                     <div class="bubble-meta">
-                                        {{ $reply->sender === 'admin' ? $reply->sender_name . ' (admin)' : $reply->sender_name }}
-                                        @if ($reply->created_at) · {{ $reply->created_at->timezone('Asia/Manila')->format('M j, g:i A') }}@endif
+                                        {{ $entry['sender'] === 'admin' ? $entry['sender_name'] . ' (admin)' : $entry['sender_name'] }}
+                                        @if ($entry['created_at']) · {{ $entry['created_at']->timezone('Asia/Manila')->format('M j, g:i A') }}@endif
                                     </div>
-                                    <div class="bubble-text">{{ $reply->body }}</div>
+                                    <div class="bubble-text">{{ $entry['body'] }}</div>
                                 </div>
                             @endforeach
                         </div>

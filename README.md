@@ -192,10 +192,12 @@ npm run build
 - **Secure Image Uploads:** Automatic image validation (`mimes:jpg,jpeg,png,webp`, `max:2MB`) with randomized hash filenames.
 - **Order Dispatch & Archiving:** Update order status (`pending`, `delivering`, `completed`, `cancelled`) and clear fulfilled orders into read-only permanent history.
 - **Customer & Admin Account Controls:** Manage registered users, view customer profiles, and create administrator credentials.
+- **Data Integrity (Soft Deletion):** When an admin deletes a user account, the user is removed while their order history is preserved in the system for financial records, using `nullOnDelete` on the database foreign key.
 
 ### Security & Architecture
 - **Bcrypt Password Security:** Secure password hashing across customer and administrative models, with automated SHA-1 upgrade migration.
 - **Dual Authentication Guards & Middleware:** Isolated `web` and `admin` guards. Customer accounts attempting to tamper with admin routes are halted with an explicit `403 Forbidden`.
+- **Forced HTTPS in Production:** `AppServiceProvider.php` uses `URL::forceScheme('https')` to ensure all routes and form submissions are secure when deployed to Railway.
 - **Session Security:** Automatic `session()->regenerate()` on login and complete `session()->invalidate()` on logout to eliminate session fixation.
 - **Relational Integrity:** Foreign key constraints across `cart`, `orders`, `order_items`, and `messages` tables with cascading deletes.
 - **Database Exception Handling:** `try...catch (\Illuminate\Database\QueryException $e)` wrapping database operations with error logging (`Log::error`) and user-friendly redirect messages.

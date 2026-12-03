@@ -117,4 +117,154 @@ class MessageSubmissionTest extends TestCase
             Message::whereIn('submission_token', [$firstToken, $secondToken])->count(),
         );
     }
+
+    public function test_authenticated_contact_submission_appends_to_the_existing_thread(): void
+    {
+        $user = User::create([
+            'name' => 'Message User',
+            'email' => 'message-user@example.com',
+            'number' => '09123456789',
+            'password' => 'password123',
+        ]);
+        $thread = Message::create([
+            'user_id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'number' => $user->number,
+            'message' => 'Original customer message.',
+        ]);
+        $thread->replies()->create([
+            'sender' => 'admin',
+            'sender_name' => 'Message Admin',
+            'body' => 'We are looking into this.',
+        ]);
+        $payload = [
+            'name' => $user->name,
+            'email' => $user->email,
+            'number' => $user->number,
+            'message' => 'A follow-up from the contact form.',
+            'submission_token' => (string) Str::uuid(),
+        ];
+
+        $this->actingAs($user)
+            ->post(route('contact.store'), $payload)
+            ->assertRedirect(route('inbox'));
+
+        $this->actingAs($user)
+            ->post(route('contact.store'), $payload)
+            ->assertRedirect(route('inbox'));
+
+        $this->assertSame(1, Message::where('user_id', $user->id)->count());
+        $this->assertSame(
+            1,
+            MessageReply::where('submission_token', $payload['submission_token'])->count(),
+        );
+        $this->assertDatabaseHas('message_replies', [
+            'message_id' => $thread->id,
+            'sender' => 'user',
+            'sender_name' => $user->name,
+            'body' => 'A follow-up from the contact form.',
+            'submission_token' => $payload['submission_token'],
+        ]);
+
+        $inbox = $this->actingAs($user)->get(route('inbox'));
+
+        $inbox->assertOk();
+        $inbox->assertSeeInOrder([
+            'Original customer message.',
+            'We are looking into this.',
+            'A follow-up from the contact form.',
+        ]);
+        $this->assertSame(1, substr_count($inbox->getContent(), 'conversation with Delish Bytes'));
+    }
+
+    public function test_authenticated_contact_submission_starts_a_thread_when_none_exists(): void
+    {
+        $user = User::create([
+            'name' => 'Message User',
+            'email' => 'message-user@example.com',
+            'number' => '09123456789',
+            'password' => 'password123',
+        ]);
+        $payload = [
+            'name' => $user->name,
+            'email' => $user->email,
+            'number' => $user->number,
+            'message' => 'My first contact message.',
+            'submission_token' => (string) Str::uuid(),
+        ];
+
+        $this->actingAs($user)
+            ->post(route('contact.store'), $payload)
+            ->assertRedirect(route('inbox'));
+
+        $this->actingAs($user)
+            ->post(route('contact.store'), $payload)
+            ->assertRedirect(route('inbox'));
+
+        $this->assertSame(1, Message::where('user_id', $user->id)->count());
+        $this->assertSame(0, MessageReply::count());
+        $this->assertDatabaseHas('messages', [
+            'user_id' => $user->id,
+            'message' => 'My first contact message.',
+            'submission_token' => $payload['submission_token'],
+        ]);
+    }
+
+    public function test_admin_inbox_groups_legacy_customer_messages_and_replies(): void
+    {
+        $user = User::create([
+            'name' => 'Message User',
+            'email' => 'message-user@example.com',
+            'number' => '09123456789',
+            'password' => 'password123',
+        ]);
+        $firstMessage = Message::create([
+            'user_id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'number' => $user->number,
+            'message' => 'First legacy message.',
+        ]);
+        $secondMessage = Message::create([
+            'user_id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'number' => $user->number,
+            'message' => 'Second legacy message.',
+        ]);
+        $secondMessage->replies()->create([
+            'sender' => 'admin',
+            'sender_name' => 'Message Admin',
+            'body' => 'Reply to the second legacy message.',
+        ]);
+        $admin = Admin::create([
+            'name' => 'Message Admin',
+            'password' => 'password123',
+        ]);
+
+        $response = $this->actingAs($admin, 'admin')->get(route('admin.messages'));
+
+        $response->assertOk();
+        $response->assertSeeInOrder([
+            'First legacy message.',
+            'Second legacy message.',
+            'Reply to the second legacy message.',
+        ]);
+        $this->assertSame(1, substr_count($response->getContent(), 'class="box message-card"'));
+
+        $this->actingAs($admin, 'admin')
+            ->from(route('admin.messages'))
+            ->post(route('admin.messages.reply', $firstMessage), [
+                'body' => 'Reply to the unified thread.',
+                'submission_token' => (string) Str::uuid(),
+            ])
+            ->assertRedirect(route('admin.messages'));
+
+        $this->assertDatabaseHas('message_replies', [
+            'message_id' => $firstMessage->id,
+            'sender' => 'admin',
+            'body' => 'Reply to the unified thread.',
+        ]);
+    }
 }

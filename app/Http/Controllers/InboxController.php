@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Message;
+use App\Support\MessageThreads;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -12,16 +13,16 @@ class InboxController extends Controller
     {
         $user = $request->user();
 
-        $messages = $user->messages()
+        $userMessages = $user->messages()
             ->with('replies')
-            ->orderByDesc('updated_at')
-            ->orderByDesc('id')
-            ->paginate(10)
-            ->withQueryString();
+            ->orderBy('id')
+            ->get();
+        $messages = MessageThreads::group($userMessages);
 
-        // Remember which conversations had something new, show a "new reply" tag on them,
-        // then mark everything as read (toBase() so this doesn't change updated_at).
-        $newIds = $messages->getCollection()->where('unread_by_user', true)->pluck('id')->all();
+        $newIds = $messages
+            ->where('has_unread_user', true)
+            ->map(fn (array $thread): int => $thread['root']->id)
+            ->all();
 
         Message::where('user_id', $user->id)
             ->where('unread_by_user', true)
