@@ -98,8 +98,21 @@ class OrderController extends Controller
                     return ['error' => 'empty_cart'];
                 }
 
-                if (blank($lockedUser->address)) {
-                    return ['error' => 'missing_address'];
+                if (blank($lockedUser->address) || blank($lockedUser->number)) {
+                    $missingDetails = [];
+
+                    if (blank($lockedUser->address)) {
+                        $missingDetails[] = 'shipping address';
+                    }
+
+                    if (blank($lockedUser->number)) {
+                        $missingDetails[] = 'phone number';
+                    }
+
+                    return [
+                        'error' => 'missing_shipping_details',
+                        'message' => 'Please update your '.implode(' and ', $missingDetails).' before checking out.',
+                    ];
                 }
 
                 $products = Product::query()
@@ -168,8 +181,8 @@ class OrderController extends Controller
             return redirect()->route('cart')->with('messages', ['your cart is empty']);
         }
 
-        if ($result['error'] === 'missing_address') {
-            return redirect()->route('address.edit')->with('messages', ['please add your address!']);
+        if ($result['error'] === 'missing_shipping_details') {
+            return redirect()->route('checkout')->with('messages', [$result['message']]);
         }
 
         if ($result['error'] === 'unavailable_product') {

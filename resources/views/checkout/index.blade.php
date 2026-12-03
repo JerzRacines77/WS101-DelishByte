@@ -36,11 +36,22 @@
                 <a href="{{ route('profile.edit') }}" class="btn">update info</a>
 
                 <h3>delivery address</h3>
+                @if (blank($user->address))
+                    <p class="message" role="alert">
+                        <span>Please update your shipping address before checking out.</span>
+                    </p>
+                @endif
                 <p>
                     <i class="fas fa-map-marker-alt"></i>
                     <span>{{ filled($user->address) ? $user->address : 'please enter your address' }}</span>
                 </p>
                 <a href="{{ route('address.edit') }}" class="btn">update address</a>
+
+                @if (blank($user->number))
+                    <p class="message" role="alert">
+                        <span>Please update your phone number before checking out.</span>
+                    </p>
+                @endif
 
                 <label class="sr-only" for="checkout-payment-method">Payment method</label>
                 <select id="checkout-payment-method" name="method" class="box" required>
@@ -49,7 +60,7 @@
                     <option value="credit card" @selected(old('method') === 'credit card')>credit card</option>
                 </select>
 
-                <button type="submit" class="btn {{ blank($user->address) ? 'disabled' : '' }}" style="width:100%; background:var(--red); color:var(--white);" @disabled(blank($user->address))>place order</button>
+                <button type="submit" class="btn {{ blank($user->address) || blank($user->number) ? 'disabled' : '' }}" style="width:100%; background:var(--red); color:var(--white);" @disabled(blank($user->address) || blank($user->number))>place order</button>
             </div>
 
         </form>
