@@ -4,16 +4,18 @@ An online food ordering and management platform built with **Laravel 11 / PHP 8.
 
 ---
 
-## 👥 Project Information & Team Members
+## Project Information & Team Members
 
 - **Project Name:** DelishBytes
 - **Course / Subject:** WS101
 - **Team Members:**
   - **Jerz**
 
+> **Note:** This project was built using the Laravel framework with explicit instructor approval, fulfilling all syllabus requirements using Laravel's Eloquent, Blade, and Middleware equivalents.
+
 ---
 
-## 🌐 Live Deployment
+## Live Deployment
 
 DelishBytes is live on Railway:
 
@@ -22,7 +24,7 @@ DelishBytes is live on Railway:
 
 ---
 
-## 🚀 Setup Instructions (Fresh XAMPP Install)
+## Setup Instructions (Fresh XAMPP Install)
 
 Follow these steps to set up and run the application locally on a machine with a fresh XAMPP installation:
 
@@ -142,24 +144,22 @@ Visit the application in your browser:
 
 ---
 
-## 🔑 Default Test Accounts & Credentials
+## Default Test Accounts & Credentials
 
-### 🛡️ Admin Account (Administrative Dashboard)
+### Admin Account (Administrative Dashboard)
 - **Portal URL:** `http://127.0.0.1:8000/admin/login`
 - **Instructor/Admin Username:** `admin`
 - **Password:** `foods1234`
 
-### 👤 Customer Account
+### Customer Account
 - **Login URL:** `http://127.0.0.1:8000/login`
-- **Email:** `j1@yahoo.com`
-- **Password:** `123123123`
 - **Email:** `jay1@gmail.com`
 - **Password:** `123123123`
 *(You can also register a new customer account directly through the `/register` page).*
 
 ---
 
-## 🚂 Railway Deployment
+## Railway Deployment
 
 DelishBytes is deployed to [Railway](https://railway.com/) using a **MySQL database**. Railway environment variables should include the application key, database connection details, and the admin seeder password.
 
@@ -174,9 +174,9 @@ npm run build
 
 ---
 
-## ✨ Features Overview
+## Features Overview
 
-### 🛍️ Customer Experience
+### Customer Experience
 - **Interactive Storefront & Catalog:** Browse menu categories (*Main Dish, Side Dish, Drinks, Desserts*) with clean routing and category filters.
 - **Search Engine:** Safe, bound SQL parameterized search to find food items quickly.
 - **Product Quick View:** Detailed view of products with quantity selector and cart integration.
@@ -186,14 +186,14 @@ npm run build
 - **Order Cancellation:** Customers can cancel pending orders directly with a confirmation dialog, automatically archiving them to history.
 - **Customer Support Inbox:** Real-time messaging thread between customers and the shop administration.
 
-### 🛡️ Admin & Operational Controls
+### Admin & Operational Controls
 - **Comprehensive Admin Dashboard:** Real-time statistics on revenue, active orders, product inventory, and customer messages.
 - **Catalog Management (CRUD):** Add, edit, and safely hide/unhide menu items (soft unlisting keeps order item history intact).
 - **Secure Image Uploads:** Automatic image validation (`mimes:jpg,jpeg,png,webp`, `max:2MB`) with randomized hash filenames.
 - **Order Dispatch & Archiving:** Update order status (`pending`, `delivering`, `completed`, `cancelled`) and clear fulfilled orders into read-only permanent history.
 - **Customer & Admin Account Controls:** Manage registered users, view customer profiles, and create administrator credentials.
 
-### 🔒 Security & Architecture
+### Security & Architecture
 - **Bcrypt Password Security:** Secure password hashing across customer and administrative models, with automated SHA-1 upgrade migration.
 - **Dual Authentication Guards & Middleware:** Isolated `web` and `admin` guards. Customer accounts attempting to tamper with admin routes are halted with an explicit `403 Forbidden`.
 - **Session Security:** Automatic `session()->regenerate()` on login and complete `session()->invalidate()` on logout to eliminate session fixation.
@@ -201,3 +201,15 @@ npm run build
 - **Database Exception Handling:** `try...catch (\Illuminate\Database\QueryException $e)` wrapping database operations with error logging (`Log::error`) and user-friendly redirect messages.
 - **WCAG-Compliant Dark Mode:** Client-side zero-latency theme toggle remembered via `localStorage` with dedicated high-contrast palettes for cards, confirmation dialogs, and status badges.
 - **Automated Test Suite:** Feature and unit tests covering foreign key integrity, admin route authorization, cancel workflows, and custom helper functions (`php artisan test`).
+
+---
+
+## Syllabus Requirement Mapping
+
+| Requirement | Where it is in the project |
+| --- | --- |
+| Prepared Statements | Laravel's Eloquent ORM (e.g., `where('id', $id)`) automatically uses PDO prepared statements to prevent SQL injection. |
+| Output Escaping (`htmlspecialchars`) | Handled via Blade's `{{ $variable }}` syntax on all views. |
+| Server-Side Validation | Found in `ProductController` and `OrderController` using `$request->validate()`. |
+| Custom Functions | Located in `app/Helpers/CustomFunctions.php`. |
+| File Handling / Uploads | Handled in `Admin\ProductController` via `$request->file('image')->store()`. |
