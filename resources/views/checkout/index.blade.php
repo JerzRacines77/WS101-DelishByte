@@ -13,7 +13,9 @@
 
         <h1 class="title">order summary</h1>
 
-        <form action="{{ route('checkout.place') }}" method="post">
+        <form id="checkout-form" action="{{ route('checkout.place') }}" method="post"
+            data-has-shipping-address="{{ filled($user->address) ? 'true' : 'false' }}"
+            data-has-phone-number="{{ filled($user->number) ? 'true' : 'false' }}">
             @csrf
 
             <div class="cart-items">
@@ -60,7 +62,7 @@
                     <option value="credit card" @selected(old('method') === 'credit card')>credit card</option>
                 </select>
 
-                <button type="submit" class="btn {{ blank($user->address) || blank($user->number) ? 'disabled' : '' }}" style="width:100%; background:var(--red); color:var(--white);" @disabled(blank($user->address) || blank($user->number))>place order</button>
+                <button id="place-order-button" type="submit" class="btn" style="width:100%; background:var(--red); color:var(--white);">place order</button>
             </div>
 
         </form>
@@ -68,3 +70,22 @@
     </section>
 
 @endsection
+
+@push('scripts')
+    <script>
+        document.getElementById('place-order-button').addEventListener('click', function (event) {
+            const form = document.getElementById('checkout-form');
+
+            if (form.dataset.hasShippingAddress !== 'true') {
+                event.preventDefault();
+                window.alert('Please update your shipping address before checking out.');
+                return;
+            }
+
+            if (form.dataset.hasPhoneNumber !== 'true') {
+                event.preventDefault();
+                window.alert('Please update your phone number before checking out.');
+            }
+        });
+    </script>
+@endpush
