@@ -1,8 +1,6 @@
 // Admin panel behaviour. Every element is checked first, so a missing one never crashes the page.
 const profile = document.querySelector('.header .flex .profile');
-const navbar = document.querySelector('.header .flex .navbar');
 const userBtn = document.querySelector('#user-btn');
-const menuBtn = document.querySelector('#menu-btn');
 const themeBtn = document.querySelector('#theme-btn');
 
 function showAdminToast(message, type = 'success') {
@@ -60,16 +58,7 @@ document.querySelectorAll('.message').forEach((message) => {
 if (userBtn && profile) {
    userBtn.onclick = () => {
       const open = profile.classList.toggle('active');
-      if (navbar) navbar.classList.remove('active');
       userBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-   };
-}
-
-if (menuBtn && navbar) {
-   menuBtn.onclick = () => {
-      const open = navbar.classList.toggle('active');
-      if (profile) profile.classList.remove('active');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
    };
 }
 
@@ -125,9 +114,7 @@ if (themeBtn) {
 
 window.onscroll = () => {
    if (profile) profile.classList.remove('active');
-   if (navbar) navbar.classList.remove('active');
    if (userBtn) userBtn.setAttribute('aria-expanded', 'false');
-   if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
    document.querySelectorAll('.nav-dropdown[open]').forEach((dropdown) => {
       dropdown.open = false;
    });

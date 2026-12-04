@@ -24,7 +24,6 @@
         </nav>
 
         <div class="icons">
-            <button type="button" id="menu-btn" class="header-icon-button fas fa-bars" aria-label="Open admin navigation menu" aria-expanded="false"></button>
             @if (auth()->user()->avatar_url)
                 <button type="button" id="user-btn" class="header-icon-button" aria-label="Open admin profile menu" aria-expanded="false">
                     <img src="{{ auth()->user()->avatar_url }}" class="header-avatar" alt="">

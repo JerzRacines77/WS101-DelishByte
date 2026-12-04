@@ -10,25 +10,25 @@ button.option-btn {
     margin: 0;
 }
 
-/* ---- Header: fixed desktop columns keep navigation aligned independently ---- */
+/* ---- Header: keep the brand, navigation, and controls on one line ---- */
 .header {
     min-height: 6.4rem;
 }
 
 .header .flex {
-    display: grid;
-    grid-template-columns: minmax(16rem, 1fr) auto minmax(16rem, 1fr);
+    display: flex;
     align-items: center;
-    column-gap: 1rem;
-    row-gap: 1rem;
-    height: 5.2rem;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 5.2rem;
+    height: auto;
     max-width: 132rem;
     margin: 0 auto;
     padding: 0 1rem;
 }
 
 .header .flex .logo {
-    justify-self: start;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     height: 4rem;
@@ -38,7 +38,8 @@ button.option-btn {
 }
 
 .header .flex .navbar {
-    justify-self: center;
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
@@ -52,7 +53,7 @@ button.option-btn {
 }
 
 .header .flex .icons {
-    justify-self: end;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     height: 4rem;
@@ -84,8 +85,9 @@ button.option-btn {
 
 @media (max-width: 1100px) {
     .header .flex .navbar a {
-        margin: 0 .5rem;
-        font-size: 1.5rem;
+        margin: 0 .2rem;
+        padding: 0 .5rem;
+        font-size: 1.35rem;
     }
 }
 
@@ -141,76 +143,71 @@ button.option-btn {
     padding: 1rem;
 }
 
-#menu-btn {
-    display: none;
-}
-
-@media (max-width: 1100px) {
-    .header .flex .navbar .nav-dropdown summary {
-        margin: 0 .5rem;
-        font-size: 1.5rem;
-    }
-}
-
 @media (max-width: 800px) {
     .header {
         min-height: 0;
     }
 
     .header .flex {
-        grid-template-columns: minmax(0, 1fr) auto;
-        height: auto;
+        gap: .5rem;
         min-height: 5.2rem;
+        padding: 0 .8rem;
     }
 
-    #menu-btn {
-        display: inline-block;
+    .header .flex .logo {
+        font-size: 1.7rem;
     }
 
     .header .flex .navbar {
-        grid-column: 1 / -1;
-        justify-self: stretch;
-        width: 100%;
-        max-height: 0;
-        overflow: hidden;
-        flex-direction: column;
-        align-items: stretch;
-        flex-wrap: nowrap;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        transition: max-height .2s linear, padding .2s linear;
+        justify-content: flex-start;
+        height: auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
     }
 
-    .header .flex .navbar.active {
-        max-height: 38rem;
-        padding: 1rem 0;
-        border-top: var(--border);
-    }
-
-    .header .flex .navbar > a,
-    .header .flex .navbar .nav-dropdown {
-        display: block;
-        margin: 0;
-        text-align: center;
+    .header .flex .navbar::-webkit-scrollbar {
+        display: none;
     }
 
     .header .flex .navbar > a {
-        padding: 1rem;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0 .35rem;
+        font-size: 1.2rem;
+    }
+
+    .header .flex .navbar .nav-dropdown {
+        flex: 0 0 auto;
     }
 
     .header .flex .navbar .nav-dropdown summary {
-        display: block;
-        padding: 1rem;
         margin: 0;
+        padding: 0 .35rem;
+        font-size: 1.2rem;
     }
 
     .header .flex .navbar .nav-dropdown-menu {
-        position: static;
-        width: calc(100% - 2rem);
-        margin: 0 1rem 1rem;
+        position: fixed;
+        top: 6rem;
+        right: 1rem;
+        width: min(24rem, calc(100vw - 2rem));
+        margin: 0;
         box-shadow: none;
+    }
+
+    .header .flex .icons {
+        gap: .6rem;
+    }
+
+    .header .flex .icons > * {
+        margin-left: 0;
+        font-size: 1.8rem;
+    }
+
+    .header .flex .icons .header-avatar {
+        width: 2.8rem;
+        height: 2.8rem;
     }
 }
 
