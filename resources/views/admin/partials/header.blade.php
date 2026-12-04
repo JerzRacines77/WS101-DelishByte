@@ -3,7 +3,7 @@
     <section class="flex">
         <a href="{{ route('admin.dashboard') }}" class="logo">Admin<span>Panel</span></a>
 
-        <nav class="navbar" aria-label="Admin navigation">
+        <nav id="admin-navigation" class="navbar" aria-label="Admin navigation">
             <a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" class="active" @endif>home</a>
             <a href="{{ route('admin.products') }}" @if(request()->routeIs('admin.products', 'admin.products.hidden', 'admin.products.edit')) aria-current="page" class="active" @endif>products</a>
             <a href="{{ route('admin.orders') }}" @if(request()->routeIs('admin.orders')) aria-current="page" class="active" @endif>orders</a>
@@ -31,6 +31,7 @@
             @else
                 <button type="button" id="user-btn" class="header-icon-button fas fa-user" aria-label="Open admin profile menu" aria-expanded="false"></button>
             @endif
+            <button type="button" id="menu-btn" class="header-icon-button fas fa-bars" aria-label="Open admin navigation menu" aria-controls="admin-navigation" aria-expanded="false"></button>
             <button type="button" id="theme-btn" class="header-icon-button fas fa-moon" aria-label="Toggle dark mode" aria-pressed="false"></button>
         </div>
 
