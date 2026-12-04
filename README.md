@@ -9,13 +9,8 @@ An online food ordering and management platform built with **Laravel 11 / PHP 8.
 - **Project Name:** DelishBytes
 - **Course / Subject:** WS101
 - **Team Members:**
-  - **Team Members:**
-  - **Jerz Racines**
-  - **Elijah Lopez**
-  - **Gabriel Angelo Alvar**
-  - **Symonn Jaemur Ang**
-  - **Denver Jay A. Cabrera**
-  
+  - **Jerz**
+
 > **Note:** This project was built using the Laravel framework with explicit instructor approval, fulfilling all syllabus requirements using Laravel's Eloquent, Blade, and Middleware equivalents.
 
 ---
