@@ -117,7 +117,12 @@ document.querySelectorAll('form[action$="/cart/add"]').forEach((form) => {
          });
 
          const data = await response.json();
-         if (!response.ok) throw new Error(data.message || 'Could not add item to cart.');
+         if (!response.ok) {
+            const message = response.status === 401
+               ? 'Please log in first to add items to your cart.'
+               : data.message || 'Could not add item to cart.';
+            throw new Error(message);
+         }
 
          const cartLink = document.querySelector('a[href$="/cart"]');
          const count = cartLink?.querySelector('span');
