@@ -159,6 +159,7 @@ button.option-btn {
 
     .header .flex {
         grid-template-columns: minmax(0, 1fr) auto;
+        height: auto;
         min-height: 5.2rem;
     }
 
