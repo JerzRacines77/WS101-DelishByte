@@ -204,6 +204,26 @@ npm run build
 - **WCAG-Compliant Dark Mode:** Client-side zero-latency theme toggle remembered via `localStorage` with dedicated high-contrast palettes for cards, confirmation dialogs, and status badges.
 - **Automated Test Suite:** Feature and unit tests covering foreign key integrity, admin route authorization, cancel workflows, and custom helper functions (`php artisan test`).
 
+### Messaging System (Unified Threads)
+
+Customer messages are grouped into one conversation per customer instead of separate tickets, so the admin inbox stays readable. A thread is not its own table: it is a customer's `messages` row plus its `message_replies`.
+
+- `app/Http/Controllers/ContactController.php` handles `store`, which starts a thread or appends to the existing one.
+- `app/Http/Controllers/InboxController.php` shows the customer's conversation and saves their replies.
+- `app/Http/Controllers/Admin/MessageController.php` shows the admin inbox and handles replies and deletion.
+- `app/Support/MessageThreads.php` groups a customer's `messages` rows and replies into one chronological conversation.
+- `app/Models/Message.php` and `app/Models/MessageReply.php` are the two models.
+
+**Message Flow**
+
+1. A logged-in customer submits the contact form.
+2. `ContactController@store` ignores the request if its `submission_token` was already used, so a double-click cannot create a duplicate.
+3. It looks for the customer's existing thread, which is their oldest `messages` row.
+4. If none exists, it creates one, storing the first text in `messages.message` and setting `unread_by_admin`.
+5. If one exists, the text is appended to `message_replies` with `sender = 'user'`, and `unread_by_admin` and `updated_at` are updated.
+6. Admin replies are saved with `sender = 'admin'` and set `unread_by_user`. The admin inbox lists one conversation per customer, sorted by most recent activity (`updated_at`).
+
+Deleting a customer removes their `messages` rows, because `messages.user_id` is a cascading foreign key. Their orders are kept: `orders.user_id` uses `nullOnDelete()`, and the admin order history shows them as **"Deleted User"**. `message_replies.message_id` is indexed but is not a foreign key, so deleting a conversation from the admin inbox removes its replies in code.
 ---
 
 ## Syllabus Requirement Mapping
@@ -215,3 +235,13 @@ npm run build
 | Server-Side Validation | Found in `ProductController` and `OrderController` using `$request->validate()`. |
 | Custom Functions | Located in `app/Helpers/CustomFunctions.php`. |
 | File Handling / Uploads | Handled in `Admin\ProductController` via `$request->file('image')->store()`. |
+
+---
+
+## Changelog
+
+### 2026-12-04
+
+- Unified customer messaging into one chronological thread per customer
+- Added a **"Deleted User"** fallback in the admin order history when a customer is deleted (`orders.user_id` uses `nullOnDelete`)
+- Checkout now blocks users without a saved shipping address

@@ -57,6 +57,18 @@
     </section>
     <!-- food category end -->
 
+    <!-- last viewed product start (set by the last_viewed_product cookie) -->
+    @if ($lastViewedProduct)
+        <section class="products">
+            <h1 class="title">continue where you left off</h1>
+
+            <div class="box-container">
+                @include('partials.product-card', ['product' => $lastViewedProduct])
+            </div>
+        </section>
+    @endif
+    <!-- last viewed product end -->
+
     <!-- home product start -->
     <section class="products">
         <h1 class="title">latest dishes</h1>
